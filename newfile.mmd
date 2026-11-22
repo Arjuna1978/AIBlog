@@ -1,0 +1,388 @@
+erDiagram
+    %% ==========================================
+    %% DETAILED ENTITIES
+    %% ==========================================
+    CONSUMER {
+        string consumer_id PK
+        string consumer_engagemet_id FK
+        string contact_id FK
+    }
+    CONSUMER_ENGAGEMENT {
+        string engagement_id PK
+        string consumer_id FK
+        string NCA_owner
+        string channel
+        string data
+        string type
+    }
+    CONTACT {
+        string contact_id PK
+        string consumer_id FK
+        string first_name
+        string last_name
+        string relationship
+        string role
+        string gender
+        string email
+        string phone_number
+        string CRM_id FK
+        string NCA_contact_point
+    }
+    ENTITLEMENT {
+        string entitlement_id PK
+        string entitlement
+        string channel
+        string type
+    }
+    PARTY {
+        string party_id PK
+        string consumer_id FK
+        string organisation
+        string user
+        string group
+        string role
+        string individual
+    }
+    DISTRIBUTION {
+        string distribution_id PK
+        string consumer_id FK
+        string schedule
+        string schedule_exception
+        string location
+        string constraints
+        string type
+    }
+
+    B2C_CONSUMER_ACCOUNT {
+        string consumer_id FK
+        string b2b_account_id PK
+        string billing_account
+        string post_paid
+        string pre_paid
+        string customer_account
+        string business_account
+        string consumer_account
+        string service_account
+        string service_location
+    }
+
+    BILLING_ACCOUNT {
+        string consumer_id FK
+        string b2b_account_id FK
+        string billing_account_id PK
+        string post_paid
+        string pre_paid
+    }
+
+    CUSTOMER_ACCOUNT {
+        string consumer_id FK
+        string b2b_account_id FK
+        string customer_account_id PK
+        string business_account
+        string consumer_account
+    }
+    SERVICE_ACCOUNT {
+        string consumer_id FK
+        string b2b_account_id FK
+        string service_account_id PK
+        string service_type
+        string service_subscription
+        string service_location
+    }
+    REVENUE {
+        string consumer_id FK
+        string revenue_id PK
+        string description
+        string type
+    }
+    REVENUE_EVENT {
+        string consumer_id FK
+        string revenue_id PK
+        string type
+        string date
+        string earned
+        string unearned
+    }
+    SUPPORT {
+        string consumer_id FK
+        string support_id PK
+    }
+    CASE {
+        string case_id PK
+        string support_id FK
+        string case_notes
+        string open_date
+        string close_date
+        string Dispute
+        string Enquiry
+    }
+    PRODUCT {
+        string consumer_id FK
+        string product_id FK
+        string catalog_name
+        string product_specification
+        string description
+        string notes
+    }
+    PRODUCT_OFFERING {
+        string offering_id PK
+        string product_id FK
+        string simple
+        string complex
+    }
+    BILLING {
+        string consumer_id FK
+        string billing_id PK
+        string invoice_line
+        string refund
+        string adjustment
+    }
+
+    CONTRACT_ENTITY {
+        string consumer_id FK
+        string contract_id PK
+        string pricing
+        string terms
+    }
+    ORDER_ENTITY {
+        string consumer_id FK
+        string order_id PK
+        string inventory_id FK
+        string line
+        string action
+    }
+    PAYMENT_ENTITY {
+        string payment_id PK
+        string billing_id FK
+        string status
+    }
+    ADVERTISING_PRODUCT {
+        string ad_product_id PK
+        string advertiser_id FK
+        string intent_advertising
+        string contextual_advertising
+        string segment_advertising
+        string premium_environment_advertising
+        string cross_channel_advertising
+    }
+    CAMPAIGN {
+        string campaign_id PK
+        string ad_product_id FK
+        string start_date
+        string end_date
+    }
+    SERVICES_PRODUCT {
+        string service_id PK
+        string creative_service
+        string campaign_support_service
+        string printing_service
+        string content_production_service
+    }
+    CONTENT_PRODUCTION {
+        string content_asset_id PK
+        string operations_calendar
+    }
+    EMPLOYEE {
+        string employee_id PK
+        string editorial_employee
+        string product_production_employee
+        string sales_account_mgmt
+        string stakeholder_mgmt
+        string governance_stakeholder
+        string industry_stakeholder
+    }
+    CUSTOMER {
+        string customer_id PK
+        string party_id FK
+        string advertiser
+        string agency
+        string subscriber
+        string anonymous_user
+        string pseudonymous_user
+        string registered_user
+        string institutional_subscriber
+        string personal_subscriber
+        string syndication_customer
+    }
+    SUPPLIER {
+        string supplier_id PK
+        string content_provider
+        string data_provider
+        string external_content_producer
+        string logistics_provider
+        string operational_support_supplier
+    }
+
+    %% ==========================================
+    %% CONCEPTUAL CATEGORIES 
+    %% ==========================================
+
+    RATE_PLAN {
+        string milestone_event
+        string rate_plan_charge
+        string rate_plan
+        string usage
+    }
+    BILLING_CONCEPTS {
+        string adjustment
+        string invoice_line
+        string invoice
+        string refund
+    }
+    CONSENT_AND_PREFERENCES {
+        string consumer_data
+        string data_use_legal_basis
+        string contact_data_consent
+        string data_use_purpose
+        string contact_point_consent
+    }
+    VOUCHER {
+        string credit
+        string serial_non_serial
+        string pre_paid
+        string voucher
+        string promotion
+        string control_lot
+    }
+    LOYALTY_AND_BENEFIT {
+        string accrual
+        string accrual_product
+        string partner
+        string program
+        string redemption
+        string reward_product
+        string tier
+        string tier_benefit
+    }
+    PUBLICATION {
+        string story_package
+        string audience_entitlement
+        string editorial_asset
+        string asset_right
+        string planning_assignment
+        string notification
+        string newsroom
+        string rundown
+        string theme
+        string event
+        string editorial_user
+        string editorial_engagement
+        string role
+        string permissions_privileges
+    }
+    PROCUREMENT {
+        string consumer_supplier
+        string purchase_receipt
+        string purchase_order
+        string supplier_invoice
+    }
+    EXPENSE {
+        string cost_of_goods_sold
+        string expenses
+    }
+    CUSTOMER_ASSET {
+        string individualised_product
+        string individualised_component
+    }
+    PRICING {
+        string price_book
+        string price_list_item
+        string price_list
+        string pricing_rule
+    }
+    INTERACTION {
+        string action
+        string activity
+        string interaction
+    }
+    INVENTORY {
+        string inventory_item
+        string inventory_level
+        string inventory_location
+    }
+    CORPORATE_OPERATIONS {
+        string financial_management
+        string human_capital_management
+        string information_technology_mgmt
+        string brand
+        string building
+        string intellectual_property
+        string non_content_asset
+    }
+    COMMERCIAL_OPERATIONS {
+        string commercial_account
+        string latent_revenue_opportunity
+        string campaign
+        string opportunity
+        string contact
+        string revenue_stream
+        string cost_base
+        string segment
+        string events
+    }
+    SERVICE_PRODUCT_CONCEPTS {
+        string creative_service
+        string campaign_support_service
+        string printing_service
+        string content_production_service
+    }
+    SUBSCRIPTION_PRODUCT {
+        string bundle_product
+        string add_on_product_offering
+        string print_offering
+        string digital_offering
+    }
+    AUDIENCE_ENGAGEMENT {
+        string behaviour
+        string insights
+    }
+    FULFILLMENT_AND_DISTRIBUTION {
+        string digital_packaging_delivery
+        string entitlement
+        string right
+        string royalties
+        string syndication
+    }
+
+    %% ==========================================
+    %% VISIBLE RELATIONSHIPS (Updated based on new FKs)
+    %% ==========================================
+    
+    %% Consumer Hub Connections
+    CONSUMER ||--o{ CONSUMER_ENGAGEMENT : "engages via"
+    CONSUMER ||--o{ CONTACT : "has profile"
+    CONSUMER ||--o{ PARTY : "classified as"
+    CONSUMER ||--o{ DISTRIBUTION : "receives"
+    CONSUMER ||--o{ B2C_CONSUMER_ACCOUNT : "owns"
+    CONSUMER ||--o{ REVENUE : "generates"
+    REVENUE ||--o{ REVENUE_EVENT : "has"
+    CONSUMER ||--o{ SUPPORT : "requests"
+    
+    %% Account Structure Lines
+    B2C_CONSUMER_ACCOUNT ||--o{ BILLING_ACCOUNT : "contains"
+    B2C_CONSUMER_ACCOUNT ||--o{ CUSTOMER_ACCOUNT : "contains"
+    B2C_CONSUMER_ACCOUNT ||--o{ SERVICE_ACCOUNT : "contains"
+    
+    %% Support & Case Lines
+    SUPPORT ||--o{ CASE : "logs"
+
+    %% Legacy Financial & Operations Domain Lines
+    CONTACT ||--o{ ENTITLEMENT : "holds"
+    PARTY ||--o{ ENTITLEMENT : "issued to"
+    PARTY ||--o| CUSTOMER : "acts as"
+    
+    REVENUE ||--o{ BILLING : "invoices"
+    BILLING ||--o{ PAYMENT_ENTITY : "settled by"
+    PRODUCT_OFFERING ||--o{ CONTRACT_ENTITY : "defines"
+    CONTRACT_ENTITY ||--o{ ORDER_ENTITY : "creates"
+    ORDER_ENTITY ||--o{ PAYMENT_ENTITY : "requires"
+
+    %% Cross-Domain Lines (Content -> Advertising -> Party)
+    CONTENT_PRODUCTION ||--o{ SERVICES_PRODUCT : "supports"
+    ADVERTISING_PRODUCT ||--o{ CAMPAIGN : "runs"
+    SERVICES_PRODUCT ||--o{ CAMPAIGN : "utilizes"
+    CUSTOMER ||--o{ CAMPAIGN : "sponsors"
+
+    %% Party Domain Lines
+    EMPLOYEE ||--o{ CUSTOMER : "manages"
+    CUSTOMER ||--o{ SUPPLIER : "interacts with"

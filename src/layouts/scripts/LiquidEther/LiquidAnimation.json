@@ -17,6 +17,9 @@
   "autoIntensity" : 2.2,
   "takeoverDuration" : 0.25,
   "autoResumeDelay" : 1000,
-  "autoRampDuration" : 0.6
+  "autoRampDuration" : 0.6,
+  "colour1": "#8A4148",
+  "colour2": "#90A9B7",
+  "colour3": "#EFD09E"
 }
 }

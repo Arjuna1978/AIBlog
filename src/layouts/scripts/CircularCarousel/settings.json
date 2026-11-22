@@ -1,0 +1,48 @@
+{
+    "carouselType": {
+        "cylinder": {
+            "axis": "y",
+            "tilt": -5,
+            "perspective": 2500,
+            "curve": 1,
+            "spread": 1,
+            "inward": false,
+            "billboard": false,
+            "backfaces": true,
+            "window": 0
+        },
+        "orbit": {
+            "axis": "y",
+            "tilt": -16,
+            "perspective": 1500,
+            "curve": 0,
+            "spread": 1.45,
+            "inward": false,
+            "billboard": true,
+            "backfaces": false,
+            "window": 0
+        },
+        "wheel": {
+            "axis": "x",
+            "tilt": 0,
+            "perspective": 1800,
+            "curve": 0,
+            "spread": 1,
+            "inward": false,
+            "billboard": false,
+            "backfaces": true,
+            "window": 1.7
+        },
+        "panorama": {
+            "axis": "y",
+            "tilt": 0,
+            "perspective": 0,
+            "curve": 1,
+            "spread": 1,
+            "inward": true,
+            "billboard": false,
+            "backfaces": false,
+            "window": 0
+        }
+    }
+}

@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
-import config from "@/config/LiquidAnimation.json";
-import systenStyles from "@/config/theme.json"
+import config from "./LiquidAnimation.json";
 
 
 export default function LiquidEther({
@@ -15,7 +14,7 @@ export default function LiquidEther({
   BFECC = config.settings.BFECC, // Ensure this is explicitly listed here
   resolution = config.settings.resolution,
   isBounce = config.settings.isBounce,
-  colors = [ systenStyles.colors.primary,systenStyles.colors.secondary,systenStyles.colors.dark ],
+  colors = [ config.settings.colour1,config.settings.colour2,config.settings.colour3 ],
   style = config.settings.style,
   className = config.settings.className,
   autoDemo = config.settings.autoDemo,
@@ -45,7 +44,7 @@ export default function LiquidEther({
           arr = stops;
         }
       } else {
-        arr = [systenStyles.colors.light, systenStyles.colors.light];
+        arr = colors;
       }
       const w = arr.length;
       const data = new Uint8Array(w * 4);

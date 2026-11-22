@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import settingsJson from './settings.json';
 
 export interface CircularCarouselItem {
   src: string;
@@ -9,13 +10,14 @@ export interface CircularCarouselItem {
   type?: 'image' | 'video';
   subtitle?: string;
 }
-
 export type CircularCarouselPreset = 'cylinder' | 'orbit' | 'wheel' | 'panorama';
 export type CircularCarouselIntro = 'assemble' | 'rise' | 'spin' | 'none';
 export type CircularCarouselAutoplay = 'drift' | 'step' | 'off';
 
+// interface for the whole carosel
 export interface CircularCarouselProps {
   items?: CircularCarouselItem[];
+  imageDir?: string; //this allows for dynamic addition of images
   preset?: CircularCarouselPreset;
   intro?: CircularCarouselIntro;
   cardWidth?: number;
@@ -46,20 +48,23 @@ export interface CircularCarouselProps {
   style?: React.CSSProperties;
 }
 
+// 3d vector object
 type Vec3 = [number, number, number];
 
+//3.js layout for card
 interface Layout {
-  axis: 'x' | 'y';
-  tilt: number;
+  axis: 'x' | 'y'; //card on side or not?
+  tilt: number; 
   perspective: number;
   curve: number;
   spread: number;
   inward: boolean;
   billboard: boolean;
-  backfaces: boolean;
+  backfaces: boolean; //are we going to show the back?
   window: number;
 }
 
+// where cards are held
 interface Tile {
   index: number;
   total: number;
@@ -73,7 +78,7 @@ interface Sample {
   time: number;
   angle: number;
 }
-
+// holds info about card that was pressed
 interface Press {
   id: number;
   x: number;
@@ -84,6 +89,7 @@ interface Press {
   samples: Sample[];
 }
 
+//state holder for the carosel
 interface CarouselState {
   angle: number;
   velocity: number;
@@ -107,6 +113,7 @@ interface CarouselState {
   last: number;
 }
 
+//Carrosell settings
 interface Settings {
   count: number;
   step: number;
@@ -136,7 +143,7 @@ interface IntroPose {
   radius: number;
   lift: number;
 }
-
+// holds info about card that was just left triggered by mouse event
 interface Leaving {
   id: number;
   items: CircularCarouselItem[];
@@ -154,117 +161,54 @@ const MASKS: Partial<Record<CircularCarouselPreset, string>> = {
   panorama: 'linear-gradient(to right, transparent, #000000 12%, #000000 88%, transparent)'
 };
 
-const photo = (id: string) => `https://images.unsplash.com/${id}?w=900&q=80&auto=format&fit=max&sat=-100`;
 
 const DEFAULT_ITEMS: CircularCarouselItem[] = [
   {
-    src: photo('photo-1506744038136-46273834b3fb'),
+    src: './defaultPictures/post-1.png',
     alt: 'Mist drifting through a mountain valley',
     title: 'Valley',
     subtitle: 'Landscape'
   },
   {
-    src: photo('photo-1524504388940-b1c1722653e1'),
+    src: './defaultPictures/post-2.png',
     alt: 'A woman with long hair in soft studio light',
     title: 'Portrait',
     subtitle: 'Studio'
   },
   {
-    src: photo('photo-1486406146926-c627a92ad1ab'),
+    src: './defaultPictures/post-3.png',
     alt: 'Glass towers seen from street level',
     title: 'Towers',
     subtitle: 'Architecture'
   },
   {
-    src: photo('photo-1502680390469-be75c86b636f'),
+    src: './defaultPictures/post-4.png',
     alt: 'A surfer carving inside a breaking wave',
     title: 'Swell',
     subtitle: 'Ocean'
   },
   {
-    src: photo('photo-1487958449943-2429e8be8625'),
+    src: './defaultPictures/post-5.png',
     alt: 'An angular white building against the sky',
     title: 'Facade',
     subtitle: 'Architecture'
   },
   {
-    src: photo('photo-1509631179647-0177331693ae'),
+     src: './defaultPictures/post-6.png',
     alt: 'A model in striped trousers leaning on a wall',
     title: 'Pose',
     subtitle: 'Editorial'
   },
   {
-    src: photo('photo-1519681393784-d120267933ba'),
+    src: './defaultPictures/post-7.png',
     alt: 'The Milky Way above snowy peaks',
     title: 'Night',
     subtitle: 'Sky'
-  },
-  {
-    src: photo('photo-1485968579580-b6d095142e6e'),
-    alt: 'A woman in a long coat on a city street',
-    title: 'Street',
-    subtitle: 'Editorial'
-  },
-  {
-    src: photo('photo-1493246507139-91e8fad9978e'),
-    alt: 'Mountains mirrored in a still lake',
-    title: 'Mirror',
-    subtitle: 'Landscape'
-  },
-  {
-    src: photo('photo-1511818966892-d7d671e672a2'),
-    alt: 'A glass skyscraper under a cloudy sky',
-    title: 'Glass',
-    subtitle: 'Architecture'
   }
 ];
-
-const PRESETS: Record<CircularCarouselPreset, Layout> = {
-  cylinder: {
-    axis: 'y',
-    tilt: -5,
-    perspective: 2500,
-    curve: 1,
-    spread: 1,
-    inward: false,
-    billboard: false,
-    backfaces: true,
-    window: 0
-  },
-  orbit: {
-    axis: 'y',
-    tilt: -16,
-    perspective: 1500,
-    curve: 0,
-    spread: 1.45,
-    inward: false,
-    billboard: true,
-    backfaces: false,
-    window: 0
-  },
-  wheel: {
-    axis: 'x',
-    tilt: 0,
-    perspective: 1800,
-    curve: 0,
-    spread: 1,
-    inward: false,
-    billboard: false,
-    backfaces: true,
-    window: 1.7
-  },
-  panorama: {
-    axis: 'y',
-    tilt: 0,
-    perspective: 0,
-    curve: 1,
-    spread: 1,
-    inward: true,
-    billboard: false,
-    backfaces: false,
-    window: 0
-  }
-};
+//This loads the preset types of carousels from settings.json
+const PRESETS: Record<CircularCarouselPreset, Layout> =
+  settingsJson.carouselType as Record<CircularCarouselPreset, Layout>;
 
 const INTRO_LENGTH: Record<CircularCarouselIntro, number> = { assemble: 1500, rise: 1400, spin: 1800, none: 0 };
 const TILES = 8;
@@ -333,11 +277,11 @@ const usePrefersReducedMotion = () => {
 
 const CircularCarousel = ({
   items = DEFAULT_ITEMS,
-  preset = 'cylinder',
+  preset = 'cylinder', // I hope that there is always a cylinder preset
   intro = 'rise',
   cardWidth = 220,
   aspectRatio = 1,
-  gap = 25,
+  gap = 25, 
   curve,
   tilt,
   perspective,
@@ -616,6 +560,7 @@ const CircularCarousel = ({
     };
     measureRef.current = measure;
 
+
     const introCard = (elapsed: number, landing: number): IntroPose => {
       if (!state.intro) return { radius: 1, lift: 0 };
       const type = state.intro.type;
@@ -874,7 +819,10 @@ const CircularCarousel = ({
     pointer.x = clamp(((event.clientX - rect.left) / rect.width) * 2 - 1, -1, 1);
     pointer.y = clamp(((event.clientY - rect.top) / rect.height) * 2 - 1, -1, 1);
   };
-
+/**************************************
+ * THis section controls mouse events**
+ * ************************************
+*/
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     const state = stateRef.current;
     state.suppressClick = false;
@@ -995,6 +943,7 @@ const CircularCarousel = ({
   const current = list[active] || list[0];
   const label = current ? current.title || current.alt || `Image ${active + 1}` : '';
 
+  //the Carousel is a series of tiles which are renderedd by items. This bit of code renders the tiles.
   const renderTile = (item: CircularCarouselItem, tile: Tile, back: boolean, index: number) => {
     const strip = back ? tile.total - 1 - tile.index : tile.index;
     const first = strip === 0;
