@@ -33,6 +33,17 @@
             "backfaces": true,
             "window": 1.7
         },
+        "wheel_mod": {
+            "axis": "y",
+            "tilt": -3,
+            "perspective": 1800,
+            "curve": 0,
+            "spread": 1.45,
+            "inward": false,
+            "billboard": false,
+            "backfaces": true,
+            "window": 1.7
+        },
         "panorama": {
             "axis": "y",
             "tilt": 0,

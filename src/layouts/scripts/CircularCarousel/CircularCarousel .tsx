@@ -10,7 +10,7 @@ export interface CircularCarouselItem {
   type?: 'image' | 'video';
   subtitle?: string;
 }
-export type CircularCarouselPreset = 'cylinder' | 'orbit' | 'wheel' | 'panorama';
+export type CircularCarouselPreset = 'cylinder' | 'orbit' | 'wheel' | 'panorama' | 'wheel_mod';
 export type CircularCarouselIntro = 'assemble' | 'rise' | 'spin' | 'none';
 export type CircularCarouselAutoplay = 'drift' | 'step' | 'off';
 
@@ -54,7 +54,7 @@ type Vec3 = [number, number, number];
 //3.js layout for card
 interface Layout {
   axis: 'x' | 'y'; //card on side or not?
-  tilt: number; 
+  tilt: number;
   perspective: number;
   curve: number;
   spread: number;
@@ -276,12 +276,12 @@ const usePrefersReducedMotion = () => {
 };
 
 const CircularCarousel = ({
-  items = DEFAULT_ITEMS,
+items = DEFAULT_ITEMS,
   preset = 'cylinder', // I hope that there is always a cylinder preset
   intro = 'rise',
   cardWidth = 220,
   aspectRatio = 1,
-  gap = 25, 
+  gap = 25,
   curve,
   tilt,
   perspective,
@@ -983,7 +983,7 @@ const CircularCarousel = ({
               src={item.src}
               title ={item.src}
               autoPlay
-              muted 
+              muted
               loop
               playsInline
               preload="auto"
